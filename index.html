@@ -217,23 +217,22 @@
 
     .product-visual {
       position: relative;
-      height: 210px;
+      aspect-ratio: 1 / 1; /* MENGUBAH UKURAN MENJADI 1:1 (PERSEGI) */
       display: grid;
       place-items: center;
       overflow: hidden;
-      background: #1a1a1a; /* Background fallback jika gambar loading */
+      background: #1a1a1a;
     }
 
-    /* Tambahan CSS untuk Gambar Produk */
     .product-image {
       width: 100%;
       height: 100%;
-      object-fit: cover; /* Agar gambar mengisi kotak tanpa gepeng */
+      object-fit: cover; /* Agar gambar mengisi kotak 1:1 tanpa gepeng */
       transition: transform 0.3s ease;
     }
     
     .product-card:hover .product-image {
-      transform: scale(1.05); /* Efek zoom sedikit saat hover */
+      transform: scale(1.05);
     }
 
     .product-tag {
@@ -244,9 +243,10 @@
       font: 10px var(--mono);
       letter-spacing: .12em;
       z-index: 2;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.6);
       padding: 4px 8px;
       border-radius: 4px;
+      backdrop-filter: blur(4px);
     }
 
     .product-info { padding: 20px; }
@@ -371,7 +371,7 @@
       .exhaust-tip { top: 13px; height: 38px; width: 48px; right: -29px; }
       section { padding: 60px 0; }
       .product-grid, .benefits { grid-template-columns: 1fr; }
-      .product-visual { height: 230px; }
+      /* height: 230px dihapus agar tetap mengikuti rasio 1:1 di mobile */
       footer { flex-direction: column; }
     }
   </style>
@@ -424,7 +424,7 @@
             <div class="product-visual">
               <span class="product-tag">SERIES 01</span>
               <!-- GANTI src DI BAWAH INI DENGAN LINK GAMBAR ANDA -->
-              <img src="street.jpg" alt="Sedela Street" class="product-image">
+              <img src="https://placehold.co/600x600/1a1a1a/FFF?text=Sedela+Street" alt="Sedela Street" class="product-image">
             </div>
             <div class="product-info">
               <span class="product-type">DAILY SERIES</span>
@@ -466,7 +466,7 @@
             <div class="product-visual">
               <span class="product-tag">SERIES 02</span>
               <!-- GANTI src DI BAWAH INI DENGAN LINK GAMBAR ANDA -->
-              <img src="https://placehold.co/600x400/1a1a1a/FFF?text=Sedela+Sport" alt="Sedela Sport" class="product-image">
+              <img src="https://placehold.co/600x600/1a1a1a/FFF?text=Sedela+Sport" alt="Sedela Sport" class="product-image">
             </div>
             <div class="product-info">
               <span class="product-type">SPORT SERIES</span>
@@ -508,7 +508,7 @@
             <div class="product-visual">
               <span class="product-tag">SERIES 03</span>
               <!-- GANTI src DI BAWAH INI DENGAN LINK GAMBAR ANDA -->
-              <img src="https://placehold.co/600x400/1a1a1a/FFF?text=Sedela+Pro" alt="Sedela Pro" class="product-image">
+              <img src="street.jpg" alt="Sedela Pro" class="product-image">
             </div>
             <div class="product-info">
               <span class="product-type">PREMIUM SERIES</span>
